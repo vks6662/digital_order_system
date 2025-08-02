@@ -1,0 +1,32 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/${GIT_USERNAME}/${REPO_NAME}
+          clone-on-start: true
+          default-label: ${BRANCH}  # or 'master', depending on your branch
+          username: ${GIT_USERNAME}
+          password: ${GIT_TOKEN}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  pattern:
+    console: '{"timestamp":"%d{yyyy-MM-dd HH:mm:ss}","level":"%p","logger":"%c","thread":"%t","message":"%m","service":"${spring.application.name}"}'
